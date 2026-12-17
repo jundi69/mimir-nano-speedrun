@@ -1,0 +1,22 @@
+mimir-nano-speedrun
+
+Licensed under the Apache License 2.0 (see LICENSE).
+
+Ported, with changes, from HRM-Text by Sapient Intelligence and its fork by the Danish
+Foundation Models team at the University of Southern Denmark
+(github.com/schneiderkamplab/HRM-Text), Apache License 2.0. In train_hrm.py:
+- the HRM-Text model as used by Mimir (hrm_nocarry_bp_warmup), including the gated
+  attention, rotary embeddings, PrefixLM mask and initialisation;
+- the Adam-atan2 optimizer with its weight average (models/adam_atan2.py);
+- the per-stack learning-rate rule (models/module_learning_rates.py);
+- the two-pass FlashAttention 3 PrefixLM attention (models/flash_attention_prefixlm_v2.py);
+- the data_io data layout and the FSDP2 setup from pretrain.py.
+In data/prepare_data.py: the chat-template tokenization rules
+(scripts/tokenize_chat_template.py).
+
+The tokenizer is Mimir v1.5-Micro's, by Danish Foundation Models. By our own check it is a
+re-indexed subset of the Gemma 4 tokenizer by Google, Apache License 2.0. It is downloaded
+at run time, not included here.
+
+Rules and record format are adapted from modded-nanogpt (Keller Jordan and contributors,
+MIT) and Protocol NanoGPT (Pluralis Research). No code from either is included.

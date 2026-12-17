@@ -1,0 +1,7 @@
+torch>=2.6
+numpy
+tokenizers
+datasets
+huggingface_hub
+jinja2
+pytest
