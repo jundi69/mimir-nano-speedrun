@@ -41,7 +41,8 @@ The baseline is DFM's own published Mimir v1.5-Micro recipe at width 512, half o
 git clone https://github.com/jundi69/mimir-nano-speedrun.git
 cd mimir-nano-speedrun
 pip install -r requirements.txt
-python data/prepare_data.py --out data/mimir_nano      # pinned public data, Micro's tokenizer
+python data/hub.py pull --repo jundi69/mimir-nano-data \
+    --revision ef4536460ee7a2069d4069d34b3ab6ba823649f4 --out data/mimir_nano   # ready-built data, no login needed
 torchrun --standalone --nproc_per_node=8 train_hrm.py   # one run; writes logs/<run id>.txt
 python tools/pvalue.py logs/*.txt --target <target>     # record statistics
 python -m pytest tests -q                               # CPU tests, no GPU needed
@@ -49,7 +50,7 @@ python -m pytest tests -q                               # CPU tests, no GPU need
 
 Override any hyperparameter as `key=value`, for example `./run.sh seed=1`. On a fresh 8×H100 node, `bash tools/smoke_test.sh` checks the environment and times short runs.
 
-To build the data once and share it between nodes, see `data/hub.py`.
+The ready-built data is [jundi69/mimir-nano-data](https://huggingface.co/datasets/jundi69/mimir-nano-data) on Hugging Face: 1.5B training and 10M validation tokens, checked against SHA-256 checksums on download. Each part keeps its source's licence; see the dataset card. To build it yourself from the pinned sources instead, run `python data/prepare_data.py --out data/mimir_nano`.
 
 ## What is fixed and what is free
 
